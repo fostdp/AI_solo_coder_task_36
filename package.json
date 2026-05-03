@@ -1,0 +1,26 @@
+{
+  "name": "color-picker-tool",
+  "version": "1.0.0",
+  "description": "图片颜色提取工具 - 前端页面和 CLI 工具",
+  "main": "index.js",
+  "bin": {
+    "colorpick": "./cli/index.js"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "color",
+    "picker",
+    "image",
+    "kmeans",
+    "cli"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "sharp": "^0.33.0"
+  },
+  "devDependencies": {}
+}

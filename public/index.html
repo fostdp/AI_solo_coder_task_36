@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图片颜色提取工具</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>图片颜色提取工具</h1>
+            <p class="subtitle">上传单张或多张图片，提取合并主色调</p>
+        </header>
+
+        <main>
+            <!-- 上传区域 -->
+            <div class="upload-section">
+                <div id="dropZone" class="drop-zone">
+                    <div class="upload-icon">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                    </div>
+                    <p class="drop-text">拖拽单张或多张图片到此处</p>
+                    <p class="or-text">或</p>
+                    <button id="selectBtn" class="select-btn">选择图片</button>
+                    <input type="file" id="fileInput" accept="image/*" multiple hidden>
+                </div>
+            </div>
+
+            <!-- 图片预览和颜色结果 -->
+            <div id="resultSection" class="result-section hidden">
+                <div class="image-preview">
+                    <div class="preview-header">
+                        <h3>图片预览</h3>
+                        <div class="preview-actions">
+                            <span id="imageCount" class="image-count">0 张图片</span>
+                            <button id="clearBtn" class="clear-btn">清除全部</button>
+                        </div>
+                    </div>
+                    <div id="previewGrid" class="preview-grid">
+                    </div>
+                </div>
+
+                <div class="colors-section">
+                    <div class="colors-header">
+                        <h3>提取的主色调</h3>
+                        <div class="export-buttons">
+                            <button id="exportCssBtn" class="export-btn export-css">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                                导出 CSS
+                            </button>
+                            <button id="exportJsonBtn" class="export-btn export-json">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                                导出 JSON
+                            </button>
+                        </div>
+                    </div>
+                    <div class="color-settings">
+                        <label for="colorCount">颜色数量：</label>
+                        <select id="colorCount">
+                            <option value="3">3 种</option>
+                            <option value="5" selected>5 种</option>
+                            <option value="8">8 种</option>
+                            <option value="10">10 种</option>
+                            <option value="12">12 种</option>
+                            <option value="15">15 种</option>
+                            <option value="20">20 种</option>
+                        </select>
+                        <button id="reExtractBtn" class="re-extract-btn">重新提取</button>
+                    </div>
+                    <div id="colorPalette" class="color-palette">
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>提示：点击颜色块或色码即可复制，支持同时上传多张图片合并调色</p>
+        </footer>
+    </div>
+
+    <canvas id="canvas" hidden></canvas>
+
+    <div id="copyToast" class="copy-toast hidden">
+        已复制到剪贴板！
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
